@@ -1,0 +1,20 @@
+<html>
+  <body>
+    <h2>Current number of the week is 2<span id='currentNumberOfTheWeek'></span></h2>
+<script>
+  function getWeekNumber(date) {
+    const currentDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const dayNum = currentDate.getUTCDay() || 7;
+    currentDate.setUTCDate(currentDate.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(currentDate.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil(((currentDate - yearStart) / 86400000 + 1) / 7);
+    return weekNo;
+}
+
+const today = new Date();
+const weekNumber = (getWeekNumber(today) % 6)+ 1;
+document.getElementById('currentNumberOfTheWeek').innerHTML=weekNumber;
+</script>
+<br />
+  </body>
+</html>
